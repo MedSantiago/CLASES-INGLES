@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Registro de clases particulares de inglés</title>
+  <style>
+    :root{
+      --navy:#143c63; --blue:#215a88; --blue2:#3f79b7; --pale:#eaf3fb;
+      --bg:#f5f7fa; --card:#fff; --text:#16202a; --muted:#667085; --line:#dde3ea;
+      --green:#237a4b; --green-bg:#e9f7ef; --amber:#9a6700; --amber-bg:#fff5d8;
+      --red:#b42318; --red-bg:#fef0ef; --sky:#1769aa; --sky-bg:#eaf4ff;
+      --gray:#667085; --gray-bg:#f1f3f5; --shadow:0 10px 30px rgba(20,60,99,.10);
+      --radius:14px;
+    }
+    *{box-sizing:border-box} body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--text)}
+    button,input,select,textarea{font:inherit} button{cursor:pointer}
+    .hidden{display:none!important}
+    .screen{min-height:100vh;display:grid;place-items:center;padding:24px}
+    .setup-card,.auth-card{width:min(720px,100%);background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;box-shadow:var(--shadow)}
+    .setup-card h1,.auth-card h1{margin:0 0 8px;color:var(--navy);font-size:26px}.setup-card p,.auth-card p{color:var(--muted);line-height:1.5}
+    .codebox{background:#0f1720;color:#d7e6f3;padding:14px;border-radius:10px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;overflow:auto;white-space:pre-wrap}
+    .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.form-grid .full{grid-column:1/-1}
+    label{display:block;font-size:12px;font-weight:700;color:#475467;margin-bottom:6px}
+    input,select,textarea{width:100%;border:1px solid #cfd7e1;border-radius:9px;background:white;padding:10px 11px;color:var(--text);outline:none;transition:.15s}
+    input:focus,select:focus,textarea:focus{border-color:var(--blue2);box-shadow:0 0 0 3px rgba(63,121,183,.12)} textarea{min-height:90px;resize:vertical}
+    .btn{border:0;border-radius:9px;padding:10px 14px;font-weight:750;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+    .btn-primary{background:var(--navy);color:#fff}.btn-primary:hover{background:#0e3152}.btn-secondary{background:#e8eef5;color:#173b5e}.btn-outline{background:white;border:1px solid #cfd7e1;color:#344054}.btn-danger{background:#fff0ef;color:#a51d14}.btn-small{padding:7px 10px;font-size:12px}.actions{display:flex;gap:8px;flex-wrap:wrap}.right{margin-left:auto}
+    .topbar{background:var(--navy);color:white;padding:16px 24px;position:sticky;top:0;z-index:20;box-shadow:0 3px 15px rgba(0,0,0,.12)}
+    .topbar-inner{max-width:1500px;margin:auto;display:flex;align-items:center;gap:14px}.brand{font-size:20px;font-weight:800;letter-spacing:.1px}.brand small{display:block;font-size:11px;font-weight:500;opacity:.78;margin-top:2px}
+    .userbox{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:12px}.dot{width:8px;height:8px;border-radius:50%;background:#55d68a;display:inline-block}
+    .page{max-width:1500px;margin:0 auto;padding:22px}
+    .schedule-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}.schedule-chip{background:#eaf3fb;border:1px solid #cadff0;border-radius:11px;padding:12px 14px}.schedule-chip b{color:var(--navy);display:block;font-size:13px}.schedule-chip span{font-size:12px;color:#526478}
+    .stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-bottom:18px}.stat{background:white;border:1px solid var(--line);border-radius:13px;padding:14px;box-shadow:0 2px 8px rgba(20,60,99,.04)}.stat .k{font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.04em}.stat .v{font-size:24px;color:var(--navy);font-weight:850;margin-top:5px}.stat .s{font-size:11px;color:var(--muted);margin-top:3px}
+    .panel{background:white;border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 2px 8px rgba(20,60,99,.04);overflow:hidden}.panel-head{padding:15px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;flex-wrap:wrap}.panel-title{font-weight:850;color:var(--navy);margin-right:auto}.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.toolbar input,.toolbar select{width:auto;min-width:140px;padding:8px 9px;font-size:12px}
+    .tabs{display:flex;gap:4px;padding:7px;background:#edf1f5;border-radius:11px;margin-bottom:14px;overflow:auto}.tab{border:0;background:transparent;border-radius:8px;padding:9px 13px;font-weight:750;color:#536273;white-space:nowrap}.tab.active{background:white;color:var(--navy);box-shadow:0 1px 5px rgba(0,0,0,.07)}
+    .table-wrap{overflow:auto}.table{width:100%;border-collapse:collapse;min-width:1100px}.table th{background:#3f74b6;color:white;text-align:left;font-size:12px;padding:10px;position:sticky;top:0}.table td{border-bottom:1px solid #e5e9ef;padding:9px 10px;font-size:12px;vertical-align:middle}.table tbody tr:hover{background:#f8fbfe}.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:800;color:#204c74}
+    .badge{display:inline-flex;align-items:center;border-radius:999px;padding:4px 8px;font-size:11px;font-weight:800}.b-realizada,.b-presente{background:var(--green-bg);color:var(--green)}.b-cancelada,.b-ausente{background:var(--red-bg);color:var(--red)}.b-programada,.b-reposicion{background:var(--sky-bg);color:var(--sky)}.b-tardanza{background:var(--amber-bg);color:var(--amber)}.b-na{background:var(--gray-bg);color:var(--gray)}
+    .empty{padding:36px;text-align:center;color:var(--muted)}
+    .replacement-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:16px}.chain-card{border:1px solid var(--line);border-radius:12px;padding:13px;background:#fff}.chain-card h3{font-size:14px;margin:0 0 7px;color:var(--navy)}.chain-card p{font-size:12px;color:var(--muted);margin:5px 0}.chain-steps{display:flex;gap:5px;flex-wrap:wrap;margin:10px 0}.step{font-size:10px;font-weight:800;border-radius:999px;padding:4px 7px;background:#eef2f6;color:#465467}.step.ok{background:var(--green-bg);color:var(--green)}.step.cancel{background:var(--red-bg);color:var(--red)}.step.future{background:var(--sky-bg);color:var(--sky)}
+    .settings-wrap{padding:18px}.info-callout{border-left:4px solid var(--blue2);background:#f3f8fd;border-radius:8px;padding:12px 14px;font-size:12px;line-height:1.5;color:#39536b;margin:12px 0}
+    .schedule-editor{display:grid;gap:8px;margin:14px 0}.schedule-row{display:grid;grid-template-columns:120px 90px 1fr 1fr;gap:9px;align-items:center;padding:9px;border:1px solid var(--line);border-radius:10px}.schedule-row b{font-size:13px}
+    .report-grid{display:grid;grid-template-columns:1.4fr .8fr;gap:14px;padding:16px}.report-box{border:1px solid var(--line);border-radius:12px;padding:14px}.report-box h3{margin:0 0 10px;color:var(--navy);font-size:14px}.metric-line{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed #e3e7ec;font-size:12px}.metric-line:last-child{border-bottom:0}
+    .drawer-backdrop{position:fixed;inset:0;background:rgba(14,25,38,.42);z-index:40;display:none}.drawer-backdrop.open{display:block}.drawer{position:fixed;right:0;top:0;height:100vh;width:min(720px,96vw);background:white;z-index:50;box-shadow:-10px 0 35px rgba(0,0,0,.18);transform:translateX(105%);transition:.22s ease;display:flex;flex-direction:column}.drawer.open{transform:translateX(0)}
+    .drawer-head{padding:15px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}.drawer-head h2{font-size:18px;margin:0;color:var(--navy)}.drawer-body{overflow:auto;padding:18px}.drawer-foot{border-top:1px solid var(--line);padding:12px 18px;background:#fbfcfd;display:flex;gap:8px;align-items:center}
+    .chain-timeline{border:1px solid var(--line);border-radius:11px;padding:10px;margin-bottom:14px;background:#f9fbfd}.timeline-title{font-size:12px;font-weight:850;color:var(--navy);margin-bottom:8px}.timeline-list{display:flex;gap:7px;flex-wrap:wrap}.timeline-item{border:1px solid #dbe3ea;border-radius:8px;padding:7px 9px;background:white;font-size:11px;cursor:pointer}.timeline-item.active{border-color:var(--blue2);box-shadow:0 0 0 2px rgba(63,121,183,.10)}
+    .section-title{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:#667085;font-weight:850;margin:18px 0 9px}.photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.photo-card{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:white}.photo-card img{width:100%;height:130px;object-fit:cover;display:block}.photo-meta{padding:7px;font-size:10px;color:var(--muted);display:flex;gap:6px;align-items:center}.photo-meta button{margin-left:auto;border:0;background:#fff0ef;color:#a51d14;border-radius:6px;padding:4px 6px}
+    .small-note{font-size:11px;color:var(--muted);line-height:1.45}.warn{color:#8a4b00}.link{color:#1769aa;text-decoration:none}.link:hover{text-decoration:underline}
+    .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(20px);background:#17212b;color:#fff;padding:10px 14px;border-radius:9px;font-size:12px;opacity:0;pointer-events:none;transition:.2s;z-index:90;max-width:min(520px,90vw);text-align:center}.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}.toast.error{background:#9f231a}
+    .auth-tabs{display:flex;gap:5px;background:#eef2f6;padding:5px;border-radius:9px;margin:18px 0}.auth-tab{flex:1;border:0;background:transparent;border-radius:7px;padding:9px;font-weight:800;color:#667085}.auth-tab.active{background:white;color:var(--navy);box-shadow:0 1px 4px rgba(0,0,0,.07)}
+    .footer-note{font-size:10px;color:#8491a0;text-align:center;margin-top:16px}
+    @media(max-width:1100px){.stats{grid-template-columns:repeat(3,1fr)}.replacement-grid{grid-template-columns:repeat(2,1fr)}.report-grid{grid-template-columns:1fr}}
+    @media(max-width:720px){.page{padding:12px}.topbar{padding:12px}.brand{font-size:16px}.userbox .email{display:none}.schedule-strip{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.replacement-grid{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.form-grid .full{grid-column:auto}.schedule-row{grid-template-columns:1fr 90px 1fr 1fr}.photo-grid{grid-template-columns:repeat(2,1fr)}.toolbar{width:100%}.toolbar input,.toolbar select{flex:1;min-width:120px}}
+  </style>
+</head>
+<body>
+
+<section id="setupScreen" class="screen hidden">
+  <div class="setup-card">
+    <h1>Conectar con Firebase</h1>
+    <p>Este archivo está listo para trabajar con <b>Firebase Authentication + Cloud Firestore</b>. La primera vez, pega la configuración de tu aplicación web de Firebase. Se guarda solo en este navegador.</p>
+    <div class="info-callout">
+      En Firebase: crea un proyecto → registra una app web → activa <b>Authentication (Email/Password)</b> → crea <b>Cloud Firestore</b>. Luego copia el objeto <code>firebaseConfig</code> y pégalo aquí.
+    </div>
+    <label for="firebaseConfigText">Configuración de Firebase</label>
+    <textarea id="firebaseConfigText" class="codebox" style="width:100%;min-height:180px" placeholder='const firebaseConfig = {\n  apiKey: "...",\n  authDomain: "...",\n  projectId: "...",\n  storageBucket: "...",\n  messagingSenderId: "...",\n  appId: "..."\n};'></textarea>
+    <div class="actions" style="margin-top:14px">
+      <button id="saveConfigBtn" class="btn btn-primary">Guardar y conectar</button>
+      <button id="clearConfigBtn" class="btn btn-outline">Borrar configuración guardada</button>
+    </div>
+    <div class="section-title">Reglas recomendadas de Firestore</div>
+    <div class="codebox">rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{userId}/{document=**} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+  }
+}</div>
+    <p class="small-note">No uses Firestore en “modo de prueba” de forma permanente: esas reglas pueden dejar tus datos expuestos.</p>
+  </div>
+</section>
+
+<section id="authScreen" class="screen hidden">
+  <div class="auth-card">
+    <h1>Registro de inglés</h1>
+    <p>Inicia sesión para que cada registro quede guardado en tu espacio privado de Firestore.</p>
+    <div class="auth-tabs">
+      <button class="auth-tab active" data-authmode="login">Ingresar</button>
+      <button class="auth-tab" data-authmode="register">Crear cuenta</button>
+    </div>
+    <form id="authForm">
+      <div class="form-grid">
+        <div class="full"><label>Correo</label><input id="authEmail" type="email" required autocomplete="email" /></div>
+        <div class="full"><label>Contraseña</label><input id="authPassword" type="password" minlength="6" required autocomplete="current-password" /></div>
+      </div>
+      <div class="actions" style="margin-top:14px">
+        <button id="authSubmit" class="btn btn-primary" type="submit">Ingresar</button>
+        <button id="changeConfigBtn" class="btn btn-outline" type="button">Cambiar Firebase</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<div id="appShell" class="hidden">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">Registro de clases particulares de inglés<small>Historial, reposiciones, asistencia y seguimiento</small></div>
+      <div class="userbox"><span class="dot"></span><span class="email" id="userEmail"></span><button id="logoutBtn" class="btn btn-small btn-outline">Salir</button></div>
+    </div>
+  </header>
+
+  <main class="page">
+    <div id="scheduleStrip" class="schedule-strip"></div>
+
+    <section class="stats">
+      <div class="stat"><div class="k">Horas asistidas</div><div id="stHours" class="v">0:00</div><div class="s">Tiempo efectivamente recibido</div></div>
+      <div class="stat"><div class="k">% asistencia</div><div id="stAttendance" class="v">—</div><div class="s">Presentes + tardanzas / realizadas</div></div>
+      <div class="stat"><div class="k">Clases realizadas</div><div id="stCompleted" class="v">0</div><div class="s">Eventos cerrados como realizados</div></div>
+      <div class="stat"><div class="k">Cancelaciones</div><div id="stCancelled" class="v">0</div><div class="s">Incluye reposiciones canceladas</div></div>
+      <div class="stat"><div class="k">Reposiciones pendientes</div><div id="stPending" class="v">0</div><div class="s">Cadena cuyo último intento fue cancelado</div></div>
+      <div class="stat"><div class="k">Reposiciones programadas</div><div id="stScheduledRepos" class="v">0</div><div class="s">Último intento R1, R2… pendiente</div></div>
+    </section>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="records">Registro completo</button>
+      <button class="tab" data-tab="replacements">Reposiciones</button>
+      <button class="tab" data-tab="schedule">Horario fijo</button>
+      <button class="tab" data-tab="report">Resumen</button>
+    </nav>
+
+    <section id="tab-records" class="tab-content">
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-title">Historial de clases</div>
+          <div class="toolbar">
+            <input id="searchInput" placeholder="Buscar código, tema, nota…" />
+            <select id="statusFilter"><option value="">Todos los estados</option><option>Programada</option><option>Realizada</option><option>Cancelada</option></select>
+            <select id="typeFilter"><option value="">Original + reposición</option><option value="original">Solo originales</option><option value="replacement">Solo reposiciones</option></select>
+            <input id="monthFilter" type="month" />
+            <button id="clearFiltersBtn" class="btn btn-outline btn-small">Limpiar</button>
+          </div>
+          <div class="actions">
+            <button id="newClassBtn" class="btn btn-primary">+ Nueva clase</button>
+            <button id="exportCsvBtn" class="btn btn-secondary">Exportar Excel/CSV</button>
+            <button id="exportJsonBtn" class="btn btn-outline">Backup JSON</button>
+            <label class="btn btn-outline" style="cursor:pointer">Restaurar JSON<input id="importJsonInput" type="file" accept="application/json" class="hidden"></label>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Código</th><th>Intento</th><th>Fecha</th><th>Horario</th><th>Duración</th><th>Modalidad</th><th>Tema / contenido</th><th>Estado</th><th>Asistencia</th><th>Observaciones</th><th></th></tr></thead>
+            <tbody id="recordsBody"></tbody>
+          </table>
+        </div>
+        <div id="recordsEmpty" class="empty hidden">No hay registros con esos filtros.</div>
+      </div>
+    </section>
+
+    <section id="tab-replacements" class="tab-content hidden">
+      <div class="panel">
+        <div class="panel-head"><div class="panel-title">Cadenas de reposición</div><div class="small-note">Una reposición conserva el mismo código de clase. Si R1 se cancela, se crea R2; si R2 se cancela, R3, y así sucesivamente.</div></div>
+        <div id="replacementGrid" class="replacement-grid"></div>
+        <div id="replacementEmpty" class="empty hidden">No hay cadenas con reposiciones o cancelaciones.</div>
+      </div>
+    </section>
+
+    <section id="tab-schedule" class="tab-content hidden">
+      <div class="panel">
+        <div class="panel-head"><div class="panel-title">Horario fijo y generación automática</div></div>
+        <div class="settings-wrap">
+          <div class="info-callout">El horario inicial queda configurado como <b>lunes 9:00–10:30</b>, <b>jueves 16:00–17:30</b> y <b>sábado 10:30–12:00</b>. Puedes editarlo si cambia.</div>
+          <div id="scheduleEditor" class="schedule-editor"></div>
+          <div class="actions"><button id="saveScheduleBtn" class="btn btn-primary">Guardar horario</button></div>
+          <div class="section-title">Agregar las clases fijas de un mes</div>
+          <div class="actions" style="align-items:end">
+            <div><label>Mes</label><input id="generateMonth" type="month"></div>
+            <button id="generateMonthBtn" class="btn btn-secondary">Generar clases del mes</button>
+          </div>
+          <p class="small-note">El generador evita duplicados por fecha y horario. Cada clase original recibe un código nuevo ING-001, ING-002…; sus reposiciones conservarán ese mismo código.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-report" class="tab-content hidden">
+      <div class="panel">
+        <div class="panel-head"><div class="panel-title">Resumen del registro</div></div>
+        <div class="report-grid">
+          <div class="report-box"><h3>Estado general</h3><div id="reportMetrics"></div></div>
+          <div class="report-box"><h3>Códigos con seguimiento pendiente</h3><div id="pendingList"></div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div id="drawerBackdrop" class="drawer-backdrop"></div>
+<aside id="classDrawer" class="drawer">
+  <div class="drawer-head"><h2 id="drawerTitle">Clase</h2><span id="drawerCode" class="badge b-programada"></span><button id="closeDrawerBtn" class="btn btn-outline btn-small right">Cerrar</button></div>
+  <div class="drawer-body">
+    <div id="chainTimeline" class="chain-timeline hidden"><div class="timeline-title">Historial de esta clase</div><div id="timelineList" class="timeline-list"></div></div>
+    <form id="classForm">
+      <input type="hidden" id="classId">
+      <input type="hidden" id="classAttempt">
+      <input type="hidden" id="classParentId">
+      <div class="form-grid">
+        <div><label>Código de clase</label><input id="classCode" placeholder="Se asigna al guardar" readonly></div>
+        <div><label>Tipo</label><input id="classTypeLabel" readonly></div>
+        <div><label>Fecha</label><input id="classDate" type="date" required></div>
+        <div><label>Modalidad</label><select id="classMode"><option>Online</option><option>Presencial</option><option>Híbrida</option></select></div>
+        <div><label>Hora inicio</label><input id="classStart" type="time" required></div>
+        <div><label>Hora fin</label><input id="classEnd" type="time" required></div>
+        <div><label>Estado</label><select id="classStatus"><option>Programada</option><option>Realizada</option><option>Cancelada</option></select></div>
+        <div><label>Asistencia</label><select id="classAttendance"><option>N/A</option><option>Presente</option><option>Tardanza</option><option>Ausente</option></select></div>
+        <div><label>Minutos de tardanza</label><input id="classLate" type="number" min="0" step="1" value="0"></div>
+        <div><label>Minutos efectivamente recibidos <span style="font-weight:500">(opcional)</span></label><input id="classActualMinutes" type="number" min="0" step="1" placeholder="Se calcula automáticamente"></div>
+        <div class="full"><label>Tema / contenido trabajado</label><input id="classTopic" placeholder="Ej.: WH Questions, Listening, Linking Words"></div>
+        <div class="full"><label>Contenido detallado</label><textarea id="classContent" placeholder="Qué se explicó, ejercicios, páginas, vocabulario, etc."></textarea></div>
+        <div class="full"><label>Observaciones</label><textarea id="classObservations" placeholder="Cancelación, motivo, retraso, novedad importante…"></textarea></div>
+        <div class="full"><label>Notas personales</label><textarea id="classNotes" placeholder="Apuntes para recordar de esta clase"></textarea></div>
+        <div class="full"><label>Informe / seguimiento</label><textarea id="classReport" placeholder="Avances, dificultades, retroalimentación del profesor"></textarea></div>
+        <div class="full"><label>Tareas / compromisos</label><textarea id="classHomework" placeholder="Tareas asignadas o pendientes"></textarea></div>
+        <div><label>Link de material</label><input id="classMaterialLink" type="url" placeholder="https://..."></div>
+        <div><label>Link de evidencia externa</label><input id="classEvidenceLink" type="url" placeholder="Google Drive, OneDrive, etc."></div>
+      </div>
+    </form>
+
+    <div id="photoSection" class="hidden">
+      <div class="section-title">Fotos / evidencias</div>
+      <div class="info-callout">Modo sin Firebase Storage: la foto se comprime y se guarda en un documento separado de Firestore. Límite de esta app: <b>600 KB por foto</b>. Es adecuado para evidencias ligeras, no para guardar fotos originales en alta resolución.</div>
+      <label class="btn btn-outline" style="cursor:pointer">+ Agregar foto<input id="photoInput" type="file" accept="image/*" capture="environment" multiple class="hidden"></label>
+      <div id="photoGrid" class="photo-grid" style="margin-top:10px"></div>
+      <p class="small-note warn">Firebase Storage requiere actualmente un proyecto en plan Blaze; por eso esta versión usa Firestore para fotos pequeñas y mantener el registro en el nivel gratuito de Firestore mientras no superes su cuota.</p>
+    </div>
+  </div>
+  <div class="drawer-foot">
+    <button id="saveClassBtn" class="btn btn-primary">Guardar en Firebase</button>
+    <button id="createReplacementBtn" class="btn btn-secondary hidden">Crear reposición</button>
+    <button id="deleteClassBtn" class="btn btn-danger hidden">Eliminar</button>
+    <span id="formDuration" class="small-note right">Duración: 0 min</span>
+  </div>
+</aside>
+
+<div id="toast" class="toast"></div>
+
+<script type="module">
+  import { initializeApp, getApps, deleteApp } from 'https://www.gstatic.com/firebasejs/12.17.1/firebase-app.js';
+  import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut } from 'https://www.gstatic.com/firebasejs/12.17.1/firebase-auth.js';
+  import { getFirestore, collection, doc, addDoc, setDoc, updateDoc, deleteDoc, getDoc, getDocs, onSnapshot, serverTimestamp, writeBatch } from 'https://www.gstatic.com/firebasejs/12.17.1/firebase-firestore.js';
+
+  const $ = (id) => document.getElementById(id);
+  const defaultSchedule = [
+    {day:1, name:'Lunes', enabled:true, start:'09:00', end:'10:30'},
+    {day:4, name:'Jueves', enabled:true, start:'16:00', end:'17:30'},
+    {day:6, name:'Sábado', enabled:true, start:'10:30', end:'12:00'}
+  ];
+
+  let app=null, auth=null, db=null, user=null, classes=[], schedule=[...defaultSchedule];
+  let unsubscribeClasses=null, photoEventId=null, authMode='login';
+
+  function toast(message, isError=false){
+    const t=$('toast'); t.textContent=message; t.className='toast show'+(isError?' error':'');
+    clearTimeout(toast.timer); toast.timer=setTimeout(()=>t.className='toast',3200);
+  }
+  const esc=(v='')=>String(v).replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
+  const pad=n=>String(n).padStart(2,'0');
+  const todayStr=()=>{const d=new Date();return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`};
+  const monthStr=()=>todayStr().slice(0,7);
+  function minutesBetween(start,end){ if(!start||!end)return 0; const [sh,sm]=start.split(':').map(Number),[eh,em]=end.split(':').map(Number); return Math.max(0,(eh*60+em)-(sh*60+sm)); }
+  function fmtMinutes(min){min=Math.max(0,Number(min)||0);return `${Math.floor(min/60)}:${pad(min%60)}`}
+  function dateLabel(s){ if(!s)return '—'; const d=new Date(s+'T00:00:00'); return new Intl.DateTimeFormat('es-CO',{weekday:'short',day:'2-digit',month:'short',year:'numeric'}).format(d); }
+  function attemptLabel(c){return Number(c.attempt||0)===0?'Original':`R${c.attempt}`}
+  function sortClasses(arr){return [...arr].sort((a,b)=>`${b.date||''} ${b.start||''}`.localeCompare(`${a.date||''} ${a.start||''}`) || Number(b.attempt||0)-Number(a.attempt||0));}
+  function attendedMinutes(c){
+    if(c.status!=='Realizada'||c.attendance==='Ausente'||c.attendance==='N/A') return 0;
+    if(c.actualMinutes!=='' && c.actualMinutes!=null && !Number.isNaN(Number(c.actualMinutes))) return Math.max(0,Number(c.actualMinutes));
+    return Math.max(0, minutesBetween(c.start,c.end) - (c.attendance==='Tardanza' ? Number(c.lateMinutes||0):0));
+  }
+  function badgeStatus(v){return `<span class="badge ${v==='Realizada'?'b-realizada':v==='Cancelada'?'b-cancelada':'b-programada'}">${esc(v||'—')}</span>`}
+  function badgeAttendance(v){const cls=v==='Presente'?'b-presente':v==='Tardanza'?'b-tardanza':v==='Ausente'?'b-ausente':'b-na';return `<span class="badge ${cls}">${esc(v||'N/A')}</span>`}
+
+  function parseFirebaseConfig(text){
+    const keys=['apiKey','authDomain','projectId','storageBucket','messagingSenderId','appId'];
+    const out={};
+    for(const k of keys){const m=text.match(new RegExp(`${k}\\s*:\\s*["']([^"']+)["']`)); if(m) out[k]=m[1];}
+    if(!out.apiKey||!out.authDomain||!out.projectId||!out.appId) throw new Error('No pude reconocer apiKey, authDomain, projectId y appId. Pega el objeto firebaseConfig completo.');
+    return out;
+  }
+
+  async function boot(config){
+    try{
+      if(getApps().length){for(const a of getApps()) await deleteApp(a);}
+      app=initializeApp(config); auth=getAuth(app); db=getFirestore(app);
+      $('setupScreen').classList.add('hidden');
+      onAuthStateChanged(auth, async u=>{
+        user=u;
+        if(u){ $('authScreen').classList.add('hidden'); $('appShell').classList.remove('hidden'); $('userEmail').textContent=u.email||'Usuario'; await loadSchedule(); listenClasses(); }
+        else{ $('appShell').classList.add('hidden'); $('authScreen').classList.remove('hidden'); if(unsubscribeClasses){unsubscribeClasses();unsubscribeClasses=null;} }
+      });
+    }catch(e){$('setupScreen').classList.remove('hidden'); $('authScreen').classList.add('hidden'); $('appShell').classList.add('hidden'); toast('Error al conectar: '+e.message,true);}
+  }
+
+  const savedConfig=localStorage.getItem('englishFirebaseConfig');
+  if(savedConfig){ try{boot(JSON.parse(savedConfig));}catch{ $('setupScreen').classList.remove('hidden'); } }
+  else $('setupScreen').classList.remove('hidden');
+
+  $('saveConfigBtn').addEventListener('click',()=>{
+    try{const c=parseFirebaseConfig($('firebaseConfigText').value); localStorage.setItem('englishFirebaseConfig',JSON.stringify(c)); location.reload();}
+    catch(e){toast(e.message,true)}
+  });
+  $('clearConfigBtn').addEventListener('click',()=>{localStorage.removeItem('englishFirebaseConfig');$('firebaseConfigText').value='';toast('Configuración borrada')});
+  $('changeConfigBtn').addEventListener('click',()=>{localStorage.removeItem('englishFirebaseConfig');location.reload()});
+
+  document.querySelectorAll('.auth-tab').forEach(b=>b.addEventListener('click',()=>{
+    authMode=b.dataset.authmode; document.querySelectorAll('.auth-tab').forEach(x=>x.classList.toggle('active',x===b)); $('authSubmit').textContent=authMode==='login'?'Ingresar':'Crear cuenta';
+  }));
+  $('authForm').addEventListener('submit',async e=>{
+    e.preventDefault(); try{const email=$('authEmail').value.trim(), pass=$('authPassword').value; if(authMode==='login') await signInWithEmailAndPassword(auth,email,pass); else await createUserWithEmailAndPassword(auth,email,pass);}
+    catch(err){toast(humanAuthError(err),true)}
+  });
+  function humanAuthError(err){const c=err.code||''; if(c.includes('invalid-credential'))return 'Correo o contraseña incorrectos.'; if(c.includes('email-already-in-use'))return 'Ese correo ya tiene una cuenta.'; if(c.includes('weak-password'))return 'La contraseña debe tener al menos 6 caracteres.'; if(c.includes('invalid-email'))return 'El correo no es válido.'; return err.message||'No fue posible iniciar sesión.'}
+  $('logoutBtn').addEventListener('click',()=>signOut(auth));
+
+  function classCollection(){return collection(db,'users',user.uid,'englishClasses')}
+  function classDoc(id){return doc(db,'users',user.uid,'englishClasses',id)}
+  function scheduleDoc(){return doc(db,'users',user.uid,'settings','schedule')}
+
+  async function loadSchedule(){
+    try{const snap=await getDoc(scheduleDoc()); schedule=snap.exists()&&Array.isArray(snap.data().items)?snap.data().items:[...defaultSchedule];}
+    catch{schedule=[...defaultSchedule]}
+    renderScheduleStrip(); renderScheduleEditor();
+  }
+  function listenClasses(){
+    if(unsubscribeClasses) unsubscribeClasses();
+    unsubscribeClasses=onSnapshot(classCollection(),snap=>{classes=snap.docs.map(d=>({id:d.id,...d.data()}));renderAll();},err=>toast('No pude leer Firestore: '+err.message,true));
+  }
+
+  function renderAll(){renderStats();renderRecords();renderReplacements();renderReport();if($('classDrawer').classList.contains('open')&&$('classId').value)renderTimeline($('classId').value)}
+  function groups(){const m=new Map();for(const c of classes){if(!m.has(c.chainCode))m.set(c.chainCode,[]);m.get(c.chainCode).push(c)} for(const arr of m.values())arr.sort((a,b)=>Number(a.attempt||0)-Number(b.attempt||0));return m}
+  function latestByChain(){return [...groups().entries()].map(([code,arr])=>({code,arr,latest:arr[arr.length-1]}))}
+  function renderStats(){
+    const done=classes.filter(c=>c.status==='Realizada'); const attended=done.filter(c=>['Presente','Tardanza'].includes(c.attendance));
+    const mins=classes.reduce((s,c)=>s+attendedMinutes(c),0); const chains=latestByChain();
+    $('stHours').textContent=fmtMinutes(mins); $('stAttendance').textContent=done.length?`${Math.round(attended.length/done.length*100)}%`:'—'; $('stCompleted').textContent=done.length;
+    $('stCancelled').textContent=classes.filter(c=>c.status==='Cancelada').length;
+    $('stPending').textContent=chains.filter(x=>x.latest.status==='Cancelada').length;
+    $('stScheduledRepos').textContent=chains.filter(x=>Number(x.latest.attempt)>0&&x.latest.status==='Programada').length;
+  }
+  function filteredClasses(){
+    const q=$('searchInput').value.trim().toLowerCase(), status=$('statusFilter').value, type=$('typeFilter').value, month=$('monthFilter').value;
+    return sortClasses(classes).filter(c=>{
+      const hay=`${c.chainCode} ${c.topic||''} ${c.content||''} ${c.observations||''} ${c.notes||''} ${c.report||''}`.toLowerCase();
+      return (!q||hay.includes(q))&&(!status||c.status===status)&&(!type||(type==='original'?Number(c.attempt||0)===0:Number(c.attempt||0)>0))&&(!month||(c.date||'').startsWith(month));
+    });
+  }
+  function renderRecords(){
+    const arr=filteredClasses(); $('recordsEmpty').classList.toggle('hidden',arr.length>0);
+    $('recordsBody').innerHTML=arr.map(c=>{
+      const dur=c.status==='Realizada'?attendedMinutes(c):minutesBetween(c.start,c.end);
+      return `<tr data-id="${esc(c.id)}"><td class="mono">${esc(c.chainCode||'—')}</td><td><span class="badge ${Number(c.attempt)>0?'b-reposicion':'b-na'}">${attemptLabel(c)}</span></td><td>${esc(dateLabel(c.date))}</td><td>${esc(c.start||'—')}–${esc(c.end||'—')}</td><td>${fmtMinutes(dur)}</td><td>${esc(c.mode||'—')}</td><td>${esc(c.topic||c.content||'—')}</td><td>${badgeStatus(c.status)}</td><td>${badgeAttendance(c.attendance)}</td><td>${esc(c.observations||'')}</td><td><button class="btn btn-outline btn-small" data-open="${esc(c.id)}">Ver ficha</button></td></tr>`
+    }).join('');
+  }
+  ['searchInput','statusFilter','typeFilter','monthFilter'].forEach(id=>$(id).addEventListener('input',renderRecords));
+  $('clearFiltersBtn').addEventListener('click',()=>{$('searchInput').value='';$('statusFilter').value='';$('typeFilter').value='';$('monthFilter').value='';renderRecords()});
+  $('recordsBody').addEventListener('click',e=>{const id=e.target.closest('[data-open]')?.dataset.open||e.target.closest('tr')?.dataset.id;if(id)openExisting(id)});
+
+  function renderReplacements(){
+    const chains=latestByChain().filter(x=>x.arr.length>1||x.arr.some(c=>c.status==='Cancelada'));
+    $('replacementEmpty').classList.toggle('hidden',chains.length>0);
+    $('replacementGrid').innerHTML=chains.map(x=>{
+      const orig=x.arr[0], pending=x.latest.status==='Cancelada', scheduled=Number(x.latest.attempt)>0&&x.latest.status==='Programada';
+      const steps=x.arr.map(c=>`<span class="step ${c.status==='Realizada'?'ok':c.status==='Cancelada'?'cancel':'future'}">${attemptLabel(c)} · ${esc(c.status)}</span>`).join('');
+      return `<div class="chain-card"><h3>${esc(x.code)} ${pending?'<span class="badge b-cancelada">Pendiente nueva reposición</span>':scheduled?'<span class="badge b-programada">Reposición programada</span>':'<span class="badge b-realizada">Resuelta</span>'}</h3><p><b>Origen:</b> ${esc(dateLabel(orig.date))} · ${esc(orig.start||'')}–${esc(orig.end||'')}</p><div class="chain-steps">${steps}</div><p>${esc(x.latest.topic||orig.topic||'Sin tema registrado')}</p><div class="actions"><button class="btn btn-outline btn-small" data-chainopen="${esc(x.latest.id)}">Ver historial</button>${pending?`<button class="btn btn-secondary btn-small" data-replace="${esc(x.latest.id)}">Crear ${`R${Number(x.latest.attempt||0)+1}`}</button>`:''}</div></div>`
+    }).join('');
+  }
+  $('replacementGrid').addEventListener('click',e=>{const o=e.target.closest('[data-chainopen]')?.dataset.chainopen,r=e.target.closest('[data-replace]')?.dataset.replace;if(o)openExisting(o);if(r)openReplacement(r)});
+
+  function renderReport(){
+    const done=classes.filter(c=>c.status==='Realizada'), cancelled=classes.filter(c=>c.status==='Cancelada'), originals=classes.filter(c=>Number(c.attempt||0)===0), repos=classes.filter(c=>Number(c.attempt||0)>0), late=done.filter(c=>c.attendance==='Tardanza'), absent=done.filter(c=>c.attendance==='Ausente');
+    const totalScheduled=classes.reduce((s,c)=>s+minutesBetween(c.start,c.end),0), totalAtt=classes.reduce((s,c)=>s+attendedMinutes(c),0);
+    const lines=[['Clases originales registradas',originals.length],['Eventos de reposición',repos.length],['Clases realizadas',done.length],['Cancelaciones',cancelled.length],['Tardanzas',late.length],['Ausencias',absent.length],['Horas programadas (todos los eventos)',fmtMinutes(totalScheduled)],['Horas efectivamente asistidas',fmtMinutes(totalAtt)]];
+    $('reportMetrics').innerHTML=lines.map(([a,b])=>`<div class="metric-line"><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join('');
+    const pending=latestByChain().filter(x=>x.latest.status==='Cancelada'||(x.latest.status==='Programada'&&x.latest.date<todayStr()));
+    $('pendingList').innerHTML=pending.length?pending.map(x=>`<div class="metric-line"><span class="mono">${esc(x.code)}</span><span>${x.latest.status==='Cancelada'?'Crear reposición':'Clase pasada sin cerrar'}</span></div>`).join(''):'<div class="small-note">No hay seguimientos pendientes.</div>';
+  }
+
+  function renderScheduleStrip(){
+    $('scheduleStrip').innerHTML=schedule.filter(x=>x.enabled).map(x=>`<div class="schedule-chip"><b>${esc(x.name)}</b><span>${esc(x.start)} – ${esc(x.end)} · horario fijo</span></div>`).join('');
+  }
+  function renderScheduleEditor(){
+    $('scheduleEditor').innerHTML=schedule.map((x,i)=>`<div class="schedule-row" data-i="${i}"><b>${esc(x.name)}</b><label style="margin:0"><input class="sch-enabled" type="checkbox" ${x.enabled?'checked':''}> Activo</label><div><label>Inicio</label><input class="sch-start" type="time" value="${esc(x.start)}"></div><div><label>Fin</label><input class="sch-end" type="time" value="${esc(x.end)}"></div></div>`).join('')
+  }
+  $('saveScheduleBtn').addEventListener('click',async()=>{
+    const rows=[...document.querySelectorAll('.schedule-row')]; schedule=rows.map((r,i)=>({...schedule[i],enabled:r.querySelector('.sch-enabled').checked,start:r.querySelector('.sch-start').value,end:r.querySelector('.sch-end').value}));
+    try{await setDoc(scheduleDoc(),{items:schedule,updatedAt:serverTimestamp()},{merge:true});renderScheduleStrip();toast('Horario guardado en Firebase.')}catch(e){toast(e.message,true)}
+  });
+
+  $('generateMonth').value=monthStr();
+  $('generateMonthBtn').addEventListener('click',async()=>{
+    const val=$('generateMonth').value;if(!val)return toast('Selecciona un mes.',true);const [y,m]=val.split('-').map(Number); const targets=[]; const dim=new Date(y,m,0).getDate();
+    for(let d=1;d<=dim;d++){const js=new Date(y,m-1,d), day=js.getDay(), sch=schedule.find(s=>s.day===day&&s.enabled);if(sch){const date=`${y}-${pad(m)}-${pad(d)}`;const exists=classes.some(c=>Number(c.attempt||0)===0&&c.date===date&&c.start===sch.start&&c.end===sch.end);if(!exists)targets.push({date,sch});}}
+    if(!targets.length)return toast('Ese mes ya está completo o no tiene días activos.');
+    if(!confirm(`Se crearán ${targets.length} clases programadas para ${val}. ¿Continuar?`))return;
+    try{
+      const batch=writeBatch(db); let next=nextCodeNumber();
+      for(const t of targets){const ref=doc(classCollection());batch.set(ref,{chainCode:`ING-${String(next++).padStart(3,'0')}`,attempt:0,parentId:null,date:t.date,start:t.sch.start,end:t.sch.end,mode:'Online',status:'Programada',attendance:'N/A',lateMinutes:0,actualMinutes:'',topic:'',content:'',observations:'',notes:'',report:'',homework:'',materialLink:'',evidenceLink:'',source:'fixed-schedule',createdAt:serverTimestamp(),updatedAt:serverTimestamp()});}
+      await batch.commit();toast(`${targets.length} clases agregadas.`)
+    }catch(e){toast('No se pudieron generar: '+e.message,true)}
+  });
+
+  document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===t));document.querySelectorAll('.tab-content').forEach(x=>x.classList.add('hidden'));$('tab-'+t.dataset.tab).classList.remove('hidden')}));
+
+  function nextCodeNumber(){let max=0;for(const c of classes){const m=String(c.chainCode||'').match(/^ING-(\d+)$/);if(m)max=Math.max(max,Number(m[1]));}return max+1}
+  function fixedForDate(date){if(!date)return null;const d=new Date(date+'T00:00:00').getDay();return schedule.find(s=>s.day===d&&s.enabled)||null}
+  function openDrawer(){ $('drawerBackdrop').classList.add('open');$('classDrawer').classList.add('open') }
+  function closeDrawer(){ $('drawerBackdrop').classList.remove('open');$('classDrawer').classList.remove('open'); photoEventId=null;$('photoGrid').innerHTML='' }
+  $('closeDrawerBtn').addEventListener('click',closeDrawer);$('drawerBackdrop').addEventListener('click',closeDrawer);
+
+  $('newClassBtn').addEventListener('click',()=>openNew());
+  function resetForm(){ $('classForm').reset();$('classId').value='';$('classAttempt').value='0';$('classParentId').value='';$('classCode').value='';$('classTypeLabel').value='Original';$('classMode').value='Online';$('classStatus').value='Programada';$('classAttendance').value='N/A';$('classLate').value='0';$('classActualMinutes').value='';$('chainTimeline').classList.add('hidden');$('photoSection').classList.add('hidden');$('deleteClassBtn').classList.add('hidden');$('createReplacementBtn').classList.add('hidden'); }
+  function openNew(){resetForm();$('drawerTitle').textContent='Nueva clase';$('drawerCode').textContent='Nuevo código';$('classDate').value=todayStr();prefillSchedule();calcFormDuration();openDrawer()}
+  function openExisting(id){const c=classes.find(x=>x.id===id);if(!c)return;resetForm();$('drawerTitle').textContent='Ficha de clase';$('classId').value=c.id;$('classAttempt').value=Number(c.attempt||0);$('classParentId').value=c.parentId||'';$('classCode').value=c.chainCode||'';$('classTypeLabel').value=attemptLabel(c);$('drawerCode').textContent=`${c.chainCode} · ${attemptLabel(c)}`;
+    $('classDate').value=c.date||'';$('classStart').value=c.start||'';$('classEnd').value=c.end||'';$('classMode').value=c.mode||'Online';$('classStatus').value=c.status||'Programada';$('classAttendance').value=c.attendance||'N/A';$('classLate').value=c.lateMinutes||0;$('classActualMinutes').value=c.actualMinutes??'';$('classTopic').value=c.topic||'';$('classContent').value=c.content||'';$('classObservations').value=c.observations||'';$('classNotes').value=c.notes||'';$('classReport').value=c.report||'';$('classHomework').value=c.homework||'';$('classMaterialLink').value=c.materialLink||'';$('classEvidenceLink').value=c.evidenceLink||'';
+    $('deleteClassBtn').classList.remove('hidden');$('createReplacementBtn').classList.toggle('hidden',c.status!=='Cancelada');$('photoSection').classList.remove('hidden');photoEventId=id;loadPhotos(id);renderTimeline(id);calcFormDuration();openDrawer(); }
+  function renderTimeline(id){const c=classes.find(x=>x.id===id);if(!c)return;const chain=(groups().get(c.chainCode)||[]);$('chainTimeline').classList.toggle('hidden',chain.length<2);$('timelineList').innerHTML=chain.map(x=>`<div class="timeline-item ${x.id===id?'active':''}" data-timeid="${esc(x.id)}"><b>${attemptLabel(x)}</b> · ${esc(x.date||'')}<br>${esc(x.status||'')}</div>`).join('')}
+  $('timelineList').addEventListener('click',e=>{const id=e.target.closest('[data-timeid]')?.dataset.timeid;if(id)openExisting(id)});
+
+  function openReplacement(sourceId){const src=classes.find(c=>c.id===sourceId);if(!src)return;resetForm();const chain=groups().get(src.chainCode)||[];const nextAttempt=Math.max(...chain.map(c=>Number(c.attempt||0)))+1;$('drawerTitle').textContent='Nueva reposición';$('classId').value='';$('classAttempt').value=nextAttempt;$('classParentId').value=src.id;$('classCode').value=src.chainCode;$('classTypeLabel').value=`R${nextAttempt}`;$('drawerCode').textContent=`${src.chainCode} · R${nextAttempt}`;$('classMode').value=src.mode||'Online';$('classStart').value=src.start||'';$('classEnd').value=src.end||'';$('classStatus').value='Programada';$('classAttendance').value='N/A';$('classTopic').value=src.topic||'';$('classObservations').value=`Reposición de ${attemptLabel(src)} (${src.date||''}).`;$('deleteClassBtn').classList.add('hidden');$('createReplacementBtn').classList.add('hidden');$('photoSection').classList.add('hidden');$('chainTimeline').classList.remove('hidden');$('timelineList').innerHTML=chain.map(x=>`<div class="timeline-item" data-timeid="${esc(x.id)}"><b>${attemptLabel(x)}</b> · ${esc(x.date||'')}<br>${esc(x.status||'')}</div>`).join('');calcFormDuration();openDrawer()}
+  $('createReplacementBtn').addEventListener('click',()=>{const id=$('classId').value;closeDrawer();openReplacement(id)});
+
+  function prefillSchedule(){const s=fixedForDate($('classDate').value);if(s&&!$('classId').value&&Number($('classAttempt').value||0)===0){$('classStart').value=s.start;$('classEnd').value=s.end;calcFormDuration()}}
+  $('classDate').addEventListener('change',prefillSchedule);['classStart','classEnd','classLate','classActualMinutes','classStatus','classAttendance'].forEach(id=>$(id).addEventListener('input',calcFormDuration));
+  $('classStatus').addEventListener('change',()=>{if($('classStatus').value!=='Realizada')$('classAttendance').value='N/A';else if($('classAttendance').value==='N/A')$('classAttendance').value='Presente';calcFormDuration()});
+  function calcFormDuration(){const scheduled=minutesBetween($('classStart').value,$('classEnd').value);let shown=scheduled;if($('classStatus').value==='Realizada'){const tmp={status:'Realizada',attendance:$('classAttendance').value,actualMinutes:$('classActualMinutes').value,lateMinutes:$('classLate').value,start:$('classStart').value,end:$('classEnd').value};shown=attendedMinutes(tmp)}if($('classStatus').value==='Cancelada')shown=0;$('formDuration').textContent=`Duración: ${fmtMinutes(shown)} (${shown} min)`}
+
+  function formData(){return {chainCode:$('classCode').value.trim(),attempt:Number($('classAttempt').value||0),parentId:$('classParentId').value||null,date:$('classDate').value,start:$('classStart').value,end:$('classEnd').value,mode:$('classMode').value,status:$('classStatus').value,attendance:$('classAttendance').value,lateMinutes:Number($('classLate').value||0),actualMinutes:$('classActualMinutes').value===''?'':Number($('classActualMinutes').value),topic:$('classTopic').value.trim(),content:$('classContent').value.trim(),observations:$('classObservations').value.trim(),notes:$('classNotes').value.trim(),report:$('classReport').value.trim(),homework:$('classHomework').value.trim(),materialLink:$('classMaterialLink').value.trim(),evidenceLink:$('classEvidenceLink').value.trim(),updatedAt:serverTimestamp()}}
+  $('saveClassBtn').addEventListener('click',async()=>{
+    if(!$('classForm').reportValidity())return; if(minutesBetween($('classStart').value,$('classEnd').value)<=0)return toast('La hora fin debe ser posterior a la hora inicio.',true);
+    let data=formData(); const id=$('classId').value;
+    try{
+      if(id){await updateDoc(classDoc(id),data);toast('Ficha actualizada en Firebase.');openExisting(id)}
+      else{if(!data.chainCode)data.chainCode=`ING-${String(nextCodeNumber()).padStart(3,'0')}`;data.createdAt=serverTimestamp();data.source=Number(data.attempt)>0?'replacement':'manual';const ref=await addDoc(classCollection(),data);toast(Number(data.attempt)>0?`${data.chainCode} · R${data.attempt} creada.`:`${data.chainCode} creada.`);setTimeout(()=>openExisting(ref.id),250)}
+    }catch(e){toast('No se pudo guardar: '+e.message,true)}
+  });
+
+  $('deleteClassBtn').addEventListener('click',async()=>{
+    const id=$('classId').value,c=classes.find(x=>x.id===id);if(!id||!c)return;const chain=groups().get(c.chainCode)||[];if(chain.length>1&&!confirm('Este evento pertenece a una cadena de reposición. Eliminarlo puede romper el historial. ¿Deseas continuar?'))return;if(chain.length===1&&!confirm(`¿Eliminar ${c.chainCode}?`))return;
+    try{const ps=await getDocs(collection(db,'users',user.uid,'englishClasses',id,'photos'));const batch=writeBatch(db);ps.forEach(p=>batch.delete(p.ref));batch.delete(classDoc(id));await batch.commit();closeDrawer();toast('Evento eliminado.')}catch(e){toast(e.message,true)}
+  });
+
+  async function loadPhotos(eventId){
+    $('photoGrid').innerHTML='<div class="small-note">Cargando…</div>';
+    try{const snap=await getDocs(collection(db,'users',user.uid,'englishClasses',eventId,'photos'));const photos=snap.docs.map(d=>({id:d.id,...d.data()}));$('photoGrid').innerHTML=photos.length?photos.map(p=>`<div class="photo-card"><a href="${esc(p.dataUrl)}" target="_blank"><img src="${esc(p.dataUrl)}" alt="Evidencia"></a><div class="photo-meta"><span>${esc(p.name||'foto')}</span><button data-delphoto="${esc(p.id)}">Eliminar</button></div></div>`).join(''):'<div class="small-note">Sin fotos.</div>'}catch(e){$('photoGrid').innerHTML=`<div class="small-note">${esc(e.message)}</div>`}
+  }
+  $('photoGrid').addEventListener('click',async e=>{const pid=e.target.closest('[data-delphoto]')?.dataset.delphoto;if(!pid||!photoEventId)return;if(!confirm('¿Eliminar esta foto?'))return;try{await deleteDoc(doc(db,'users',user.uid,'englishClasses',photoEventId,'photos',pid));loadPhotos(photoEventId)}catch(err){toast(err.message,true)}});
+  $('photoInput').addEventListener('change',async e=>{
+    if(!photoEventId)return;const files=[...e.target.files];if(!files.length)return;toast(`Procesando ${files.length} foto(s)…`);
+    for(const file of files){try{const dataUrl=await compressImage(file);const bytes=Math.round(dataUrl.length*0.75);if(bytes>600000)throw new Error('La imagen sigue siendo mayor a 600 KB tras comprimir.');await addDoc(collection(db,'users',user.uid,'englishClasses',photoEventId,'photos'),{dataUrl,name:file.name||'foto.jpg',bytes,createdAt:serverTimestamp()});}catch(err){toast(`${file.name}: ${err.message}`,true)}}
+    e.target.value='';loadPhotos(photoEventId);toast('Fotos guardadas en Firestore.');
+  });
+  function compressImage(file){return new Promise((resolve,reject)=>{if(!file.type.startsWith('image/'))return reject(new Error('El archivo no es una imagen.'));const reader=new FileReader();reader.onerror=()=>reject(new Error('No se pudo leer la imagen.'));reader.onload=()=>{const img=new Image();img.onerror=()=>reject(new Error('Formato de imagen no compatible.'));img.onload=()=>{let max=1200,scale=Math.min(1,max/Math.max(img.width,img.height)),w=Math.max(1,Math.round(img.width*scale)),h=Math.max(1,Math.round(img.height*scale));const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;const ctx=canvas.getContext('2d');ctx.drawImage(img,0,0,w,h);let q=.72,url=canvas.toDataURL('image/jpeg',q);while(url.length*.75>580000&&q>.32){q-=.08;url=canvas.toDataURL('image/jpeg',q)}if(url.length*.75>580000){scale=.72;canvas.width=Math.max(1,Math.round(w*scale));canvas.height=Math.max(1,Math.round(h*scale));ctx.drawImage(img,0,0,canvas.width,canvas.height);url=canvas.toDataURL('image/jpeg',.42)}resolve(url)};img.src=reader.result};reader.readAsDataURL(file)})}
+
+  $('exportJsonBtn').addEventListener('click',()=>{const payload={version:1,exportedAt:new Date().toISOString(),schedule,classes:classes.map(({id,...data})=>({id,...data,createdAt:null,updatedAt:null}))};downloadBlob(`backup_ingles_${todayStr()}.json`,JSON.stringify(payload,null,2),'application/json')});
+  $('exportCsvBtn').addEventListener('click',()=>{
+    const headers=['Codigo','Intento','Fecha','Hora inicio','Hora fin','Duracion asistida min','Modalidad','Tema','Estado','Asistencia','Tardanza min','Observaciones','Notas','Informe','Tareas','Link material','Link evidencia'];
+    const rows=sortClasses(classes).map(c=>[c.chainCode,attemptLabel(c),c.date,c.start,c.end,attendedMinutes(c),c.mode,c.topic,c.status,c.attendance,c.lateMinutes||0,c.observations,c.notes,c.report,c.homework,c.materialLink,c.evidenceLink]);
+    const csv='\ufeff'+[headers,...rows].map(r=>r.map(v=>`"${String(v??'').replace(/"/g,'""')}"`).join(';')).join('\r\n');downloadBlob(`registro_ingles_${todayStr()}.csv`,csv,'text/csv;charset=utf-8;')
+  });
+  function downloadBlob(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+  $('importJsonInput').addEventListener('change',async e=>{
+    const file=e.target.files[0];if(!file)return;try{const data=JSON.parse(await file.text());if(!Array.isArray(data.classes))throw new Error('Backup no válido.');if(!confirm(`Se restaurarán ${data.classes.length} registros. Los IDs iguales se sobrescribirán. ¿Continuar?`))return;let batch=writeBatch(db),count=0;for(const c of data.classes){const {id,...rest}=c;const ref=id?classDoc(id):doc(classCollection());batch.set(ref,{...rest,updatedAt:serverTimestamp(),restoredAt:serverTimestamp()},{merge:true});count++;if(count%400===0){await batch.commit();batch=writeBatch(db)}}await batch.commit();if(Array.isArray(data.schedule)){schedule=data.schedule;await setDoc(scheduleDoc(),{items:schedule,updatedAt:serverTimestamp()},{merge:true});renderScheduleStrip();renderScheduleEditor()}toast('Backup restaurado.')}catch(err){toast(err.message,true)}finally{e.target.value=''}
+  });
+
+  window.addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer()});
+</script>
+</body>
+</html>
