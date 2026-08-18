@@ -2,7 +2,10 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#143c63" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <title>Registro de clases particulares de inglés</title>
   <style>
     :root{
@@ -70,6 +73,167 @@
       .firebase-preset-actions{width:100%;justify-content:flex-start}
       .firebase-preset .codebox{white-space:pre;max-width:calc(100vw - 88px)}
       .firebase-paste-label{align-items:flex-start;flex-direction:column}
+    }
+
+
+    /* =========================================================
+       RESPONSIVE: TELÉFONO + TABLET
+       ========================================================= */
+    html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+    body{min-width:0;overflow-x:hidden}
+    img,svg,video,canvas{max-width:100%;height:auto}
+    .topbar{padding-left:max(24px,env(safe-area-inset-left));padding-right:max(24px,env(safe-area-inset-right))}
+    .page{padding-left:max(22px,env(safe-area-inset-left));padding-right:max(22px,env(safe-area-inset-right));padding-bottom:max(22px,env(safe-area-inset-bottom))}
+    .btn{min-height:42px;touch-action:manipulation}
+    .tab{min-height:42px;touch-action:manipulation}
+    input,select,textarea{max-width:100%}
+
+    /* Tablet horizontal / pantallas medianas */
+    @media (max-width: 1180px){
+      .page{padding:18px}
+      .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+      .replacement-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .report-grid{grid-template-columns:1fr}
+      .panel-head{align-items:flex-start}
+      .panel-title{width:100%;margin-right:0}
+      .toolbar{width:100%}
+      .toolbar input,.toolbar select{flex:1 1 180px;min-width:0}
+    }
+
+    /* Tablet vertical / móvil grande */
+    @media (max-width: 820px){
+      .screen{padding:16px;align-items:start}
+      .setup-card,.auth-card{padding:22px;border-radius:16px;margin-top:12px}
+      .topbar{padding:12px 16px}
+      .topbar-inner{align-items:flex-start}
+      .brand{font-size:17px;line-height:1.2;min-width:0}
+      .brand small{font-size:10px;line-height:1.35;margin-top:4px}
+      .userbox{gap:8px;flex-shrink:0}
+      .userbox .email{display:none}
+      .page{padding:14px}
+      .schedule-strip{grid-template-columns:1fr;gap:8px}
+      .schedule-chip{padding:11px 12px}
+      .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+      .stat{padding:12px;min-width:0}
+      .stat .v{font-size:22px}
+      .stat .k{font-size:10px}
+      .stat .s{font-size:10px;line-height:1.3}
+      .tabs{position:sticky;top:67px;z-index:15;margin:0 0 12px;padding:5px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+      .tabs::-webkit-scrollbar{display:none}
+      .tab{padding:9px 12px;font-size:12px}
+      .panel{border-radius:12px}
+      .panel-head{padding:13px}
+      .toolbar{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+      .toolbar input,.toolbar select,.toolbar .btn{width:100%;min-width:0}
+      .panel-head>.actions{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+      .panel-head>.actions .btn,.panel-head>.actions label.btn{width:100%;min-height:44px;text-align:center}
+      .replacement-grid{grid-template-columns:1fr;padding:12px}
+      .chain-card{padding:12px}
+      .report-grid{padding:12px}
+      .settings-wrap{padding:14px}
+      .schedule-row{grid-template-columns:1fr 1fr;gap:8px;padding:11px}
+      .schedule-row>b{grid-column:1/2;align-self:center}
+      .schedule-row>label{grid-column:2/3;justify-self:end}
+      .schedule-row>div{min-width:0}
+      .form-grid{grid-template-columns:1fr}
+      .form-grid .full{grid-column:auto}
+      .photo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .firebase-preset-head{flex-direction:column}
+      .firebase-preset-actions{width:100%;display:grid;grid-template-columns:1fr 1fr}
+      .firebase-preset-actions .btn{width:100%;white-space:normal}
+      .firebase-preset .codebox{max-width:none;margin:0 12px 12px;white-space:pre-wrap;overflow-wrap:anywhere}
+      .firebase-paste-label{align-items:flex-start;flex-direction:column}
+      .drawer{width:100vw;max-width:none;height:100dvh;top:0;border-radius:0}
+      .drawer-head{padding:12px 14px;gap:8px;padding-top:max(12px,env(safe-area-inset-top))}
+      .drawer-head h2{font-size:16px;min-width:0}
+      .drawer-head .badge{max-width:42vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+      .drawer-body{padding:14px;padding-bottom:18px}
+      .drawer-foot{padding:10px 12px max(10px,env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1fr;gap:8px}
+      .drawer-foot .btn{width:100%;min-width:0}
+      .drawer-foot .small-note.right{grid-column:1/-1;margin-left:0;text-align:center;order:-1}
+    }
+
+    /* Vista de registros como tarjetas en teléfono/tablet vertical */
+    @media (max-width: 760px){
+      .table-wrap{overflow:visible;padding:10px;background:#f6f8fb}
+      .table{min-width:0;width:100%;display:block}
+      .table thead{display:none}
+      .table tbody{display:grid;gap:10px;width:100%}
+      .table tbody tr{display:block;background:white;border:1px solid var(--line);border-radius:12px;padding:7px 11px;box-shadow:0 2px 7px rgba(20,60,99,.05);overflow:hidden}
+      .table tbody tr:hover{background:white}
+      .table td{display:grid;grid-template-columns:minmax(94px,34%) 1fr;align-items:start;gap:10px;border:0;border-bottom:1px dashed #e8ecf1;padding:8px 0;font-size:12px;min-width:0;overflow-wrap:anywhere}
+      .table td::before{content:attr(data-label);font-size:10px;font-weight:850;text-transform:uppercase;letter-spacing:.035em;color:#738091;line-height:1.35}
+      .table td:last-child{border-bottom:0;display:block;padding-top:10px}
+      .table td:last-child::before{display:none}
+      .table td:last-child .btn{width:100%;min-height:42px}
+      .table td:empty{display:none}
+      .mono{font-size:13px}
+    }
+
+    /* Teléfonos */
+    @media (max-width: 560px){
+      input,select,textarea{font-size:16px} /* evita zoom automático en iPhone */
+      label{font-size:11px}
+      .screen{padding:10px}
+      .setup-card,.auth-card{padding:17px 14px;border-radius:14px}
+      .setup-card h1,.auth-card h1{font-size:23px}
+      .setup-card p,.auth-card p{font-size:13px}
+      .topbar{padding:10px 11px}
+      .topbar-inner{gap:8px;align-items:center}
+      .brand{font-size:15px;max-width:calc(100vw - 92px)}
+      .brand small{display:none}
+      .userbox .dot{display:none}
+      .userbox .btn{padding:7px 10px;min-height:38px}
+      .page{padding:10px}
+      .schedule-strip{margin-bottom:10px}
+      .schedule-chip{padding:9px 11px}
+      .stats{gap:7px;margin-bottom:12px}
+      .stat{padding:10px;border-radius:11px}
+      .stat .v{font-size:20px}
+      .tabs{top:58px;border-radius:9px;margin-bottom:10px}
+      .panel-head{padding:11px}
+      .panel-title{font-size:15px}
+      .toolbar{grid-template-columns:1fr}
+      .panel-head>.actions{grid-template-columns:1fr 1fr}
+      .btn{padding:10px 11px;font-size:13px}
+      .btn-small{padding:8px 9px;font-size:11px}
+      .info-callout{font-size:11px;padding:10px 11px}
+      .firebase-preset{margin:12px 0}
+      .firebase-preset-head{padding:12px 12px 8px}
+      .firebase-preset-actions{grid-template-columns:1fr}
+      .firebase-preset .codebox{font-size:10px;line-height:1.45}
+      .firebase-help{font-size:10px;padding:10px 11px}
+      #firebaseConfigText{min-height:175px!important;font-size:12px!important}
+      .schedule-row{grid-template-columns:1fr 1fr}
+      .schedule-row>div{grid-column:auto}
+      .report-box{padding:12px}
+      .metric-line{font-size:11px}
+      .drawer-head{flex-wrap:wrap}
+      .drawer-head h2{flex:1 1 auto}
+      .drawer-head #drawerCode{order:3;max-width:100%;width:max-content}
+      .drawer-head #closeDrawerBtn{margin-left:auto}
+      .drawer-body{padding:12px}
+      .drawer-foot{grid-template-columns:1fr}
+      .drawer-foot .small-note.right{grid-column:1}
+      .photo-grid{grid-template-columns:1fr 1fr;gap:7px}
+      .photo-card img{height:110px}
+      .chain-timeline{padding:9px}
+      .timeline-list{display:grid;grid-template-columns:1fr 1fr}
+      .timeline-item{min-width:0}
+    }
+
+    @media (max-width: 380px){
+      .stats{grid-template-columns:1fr}
+      .panel-head>.actions{grid-template-columns:1fr}
+      .photo-grid{grid-template-columns:1fr}
+      .timeline-list{grid-template-columns:1fr}
+      .table td{grid-template-columns:86px 1fr}
+    }
+
+    @media (orientation: landscape) and (max-height: 520px){
+      .drawer{height:100dvh}
+      .drawer-head{padding-top:8px}
+      .drawer-body{padding-top:10px}
     }
 
   </style>
@@ -461,7 +625,7 @@ service cloud.firestore {
     const arr=filteredClasses(); $('recordsEmpty').classList.toggle('hidden',arr.length>0);
     $('recordsBody').innerHTML=arr.map(c=>{
       const dur=c.status==='Realizada'?attendedMinutes(c):minutesBetween(c.start,c.end);
-      return `<tr data-id="${esc(c.id)}"><td class="mono">${esc(c.chainCode||'—')}</td><td><span class="badge ${Number(c.attempt)>0?'b-reposicion':'b-na'}">${attemptLabel(c)}</span></td><td>${esc(dateLabel(c.date))}</td><td>${esc(c.start||'—')}–${esc(c.end||'—')}</td><td>${fmtMinutes(dur)}</td><td>${esc(c.mode||'—')}</td><td>${esc(c.topic||c.content||'—')}</td><td>${badgeStatus(c.status)}</td><td>${badgeAttendance(c.attendance)}</td><td>${esc(c.observations||'')}</td><td><button class="btn btn-outline btn-small" data-open="${esc(c.id)}">Ver ficha</button></td></tr>`
+      return `<tr data-id="${esc(c.id)}"><td data-label="Código" class="mono">${esc(c.chainCode||'—')}</td><td data-label="Intento"><span class="badge ${Number(c.attempt)>0?'b-reposicion':'b-na'}">${attemptLabel(c)}</span></td><td data-label="Fecha">${esc(dateLabel(c.date))}</td><td data-label="Horario">${esc(c.start||'—')}–${esc(c.end||'—')}</td><td data-label="Duración">${fmtMinutes(dur)}</td><td data-label="Modalidad">${esc(c.mode||'—')}</td><td data-label="Tema / contenido">${esc(c.topic||c.content||'—')}</td><td data-label="Estado">${badgeStatus(c.status)}</td><td data-label="Asistencia">${badgeAttendance(c.attendance)}</td><td data-label="Observaciones">${esc(c.observations||'')}</td><td data-label="Acciones"><button class="btn btn-outline btn-small" data-open="${esc(c.id)}">Ver ficha</button></td></tr>`
     }).join('');
   }
   ['searchInput','statusFilter','typeFilter','monthFilter'].forEach(id=>$(id).addEventListener('input',renderRecords));
