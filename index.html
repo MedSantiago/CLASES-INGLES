@@ -48,9 +48,30 @@
     .small-note{font-size:11px;color:var(--muted);line-height:1.45}.warn{color:#8a4b00}.link{color:#1769aa;text-decoration:none}.link:hover{text-decoration:underline}
     .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(20px);background:#17212b;color:#fff;padding:10px 14px;border-radius:9px;font-size:12px;opacity:0;pointer-events:none;transition:.2s;z-index:90;max-width:min(520px,90vw);text-align:center}.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}.toast.error{background:#9f231a}
     .auth-tabs{display:flex;gap:5px;background:#eef2f6;padding:5px;border-radius:9px;margin:18px 0}.auth-tab{flex:1;border:0;background:transparent;border-radius:7px;padding:9px;font-weight:800;color:#667085}.auth-tab.active{background:white;color:var(--navy);box-shadow:0 1px 4px rgba(0,0,0,.07)}
+
+    .firebase-preset{margin:18px 0;border:1px solid #cfe0ef;border-radius:14px;background:#f7fbff;overflow:hidden}
+    .firebase-preset-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:16px 16px 10px}
+    .firebase-preset-title{font-size:13px;font-weight:850;color:var(--navy);margin:0 0 4px}
+    .firebase-preset-desc{font-size:11px;color:var(--muted);line-height:1.45;margin:0}
+    .firebase-preset-actions{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}
+    .firebase-preset .codebox{margin:0 16px 16px;max-height:250px;white-space:pre;overflow:auto;border:1px solid #203040}
+    .firebase-help{margin:12px 0 16px;padding:12px 14px;border-radius:10px;background:#fff8e7;border:1px solid #f1dfaa;color:#6f5312;font-size:11px;line-height:1.5}
+    .firebase-help b{color:#59410b}
+    .firebase-paste-label{display:flex;align-items:center;gap:8px;justify-content:space-between;margin-top:16px}
+    .firebase-paste-label span{font-size:10px;color:var(--muted);font-weight:500}
+    .copy-ok{background:var(--green)!important;color:#fff!important}
+
     .footer-note{font-size:10px;color:#8491a0;text-align:center;margin-top:16px}
     @media(max-width:1100px){.stats{grid-template-columns:repeat(3,1fr)}.replacement-grid{grid-template-columns:repeat(2,1fr)}.report-grid{grid-template-columns:1fr}}
     @media(max-width:720px){.page{padding:12px}.topbar{padding:12px}.brand{font-size:16px}.userbox .email{display:none}.schedule-strip{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.replacement-grid{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.form-grid .full{grid-column:auto}.schedule-row{grid-template-columns:1fr 90px 1fr 1fr}.photo-grid{grid-template-columns:repeat(2,1fr)}.toolbar{width:100%}.toolbar input,.toolbar select{flex:1;min-width:120px}}
+
+    @media(max-width:720px){
+      .firebase-preset-head{flex-direction:column}
+      .firebase-preset-actions{width:100%;justify-content:flex-start}
+      .firebase-preset .codebox{white-space:pre;max-width:calc(100vw - 88px)}
+      .firebase-paste-label{align-items:flex-start;flex-direction:column}
+    }
+
   </style>
 </head>
 <body>
@@ -58,16 +79,56 @@
 <section id="setupScreen" class="screen hidden">
   <div class="setup-card">
     <h1>Conectar con Firebase</h1>
-    <p>Este archivo está listo para trabajar con <b>Firebase Authentication + Cloud Firestore</b>. La primera vez, pega la configuración de tu aplicación web de Firebase. Se guarda solo en este navegador.</p>
+    <p>Este archivo está listo para trabajar con <b>Firebase Authentication + Cloud Firestore</b>. La primera vez, debes indicar qué proyecto de Firebase utilizará esta copia de la aplicación. La configuración se guarda únicamente en este navegador.</p>
+
     <div class="info-callout">
-      En Firebase: crea un proyecto → registra una app web → activa <b>Authentication (Email/Password)</b> → crea <b>Cloud Firestore</b>. Luego copia el objeto <code>firebaseConfig</code> y pégalo aquí.
+      <b>¿Vas a usar este mismo proyecto?</b> Puedes usar la configuración que aparece abajo. Pulsa <b>Copiar y pegar abajo</b> y luego <b>Guardar y conectar</b>.
     </div>
-    <label for="firebaseConfigText">Configuración de Firebase</label>
-    <textarea id="firebaseConfigText" class="codebox" style="width:100%;min-height:180px" placeholder='const firebaseConfig = {\n  apiKey: "...",\n  authDomain: "...",\n  projectId: "...",\n  storageBucket: "...",\n  messagingSenderId: "...",\n  appId: "..."\n};'></textarea>
+
+    <div class="firebase-preset">
+      <div class="firebase-preset-head">
+        <div>
+          <div class="firebase-preset-title">Configuración de Firebase de esta aplicación</div>
+          <p class="firebase-preset-desc">Esta es la configuración web del proyecto <b>registro-ingles-458b6</b>. No contiene contraseñas. Si vas a usar otro proyecto de Firebase, reemplaza estos valores por los tuyos.</p>
+        </div>
+        <div class="firebase-preset-actions">
+          <button id="copyConfigBtn" type="button" class="btn btn-outline btn-small">Copiar configuración</button>
+          <button id="useConfigBtn" type="button" class="btn btn-primary btn-small">Copiar y pegar abajo</button>
+        </div>
+      </div>
+      <pre id="firebaseConfigPreset" class="codebox">const firebaseConfig = {
+  apiKey: "AIzaSyAjnJO7TUUxhpHWLiDolddSaQI8z0EuSPs",
+  authDomain: "registro-ingles-458b6.firebaseapp.com",
+  projectId: "registro-ingles-458b6",
+  storageBucket: "registro-ingles-458b6.firebasestorage.app",
+  messagingSenderId: "36705963813",
+  appId: "1:36705963813:web:52ebf1e842863bd3a794cc",
+  measurementId: "G-C2442T7XFP"
+};</pre>
+    </div>
+
+    <div class="firebase-help">
+      <b>Si quieres usar tu propio Firebase:</b> entra a Firebase Console → Configuración del proyecto → General → Tus apps → SDK setup and configuration → <b>Config</b>. Copia el objeto <code>firebaseConfig</code> y pégalo en el campo siguiente.
+    </div>
+
+    <div class="firebase-paste-label">
+      <label for="firebaseConfigText" style="margin:0">Pega aquí la configuración que quieres usar</label>
+      <span>Se guardará en este navegador al pulsar “Guardar y conectar”.</span>
+    </div>
+    <textarea id="firebaseConfigText" class="codebox" style="width:100%;min-height:200px;margin-top:7px" placeholder='const firebaseConfig = {
+  apiKey: "...",
+  authDomain: "...",
+  projectId: "...",
+  storageBucket: "...",
+  messagingSenderId: "...",
+  appId: "..."
+};'></textarea>
+
     <div class="actions" style="margin-top:14px">
       <button id="saveConfigBtn" class="btn btn-primary">Guardar y conectar</button>
       <button id="clearConfigBtn" class="btn btn-outline">Borrar configuración guardada</button>
     </div>
+
     <div class="section-title">Reglas recomendadas de Firestore</div>
     <div class="codebox">rules_version = '2';
 service cloud.firestore {
@@ -280,7 +341,7 @@ service cloud.firestore {
   function badgeAttendance(v){const cls=v==='Presente'?'b-presente':v==='Tardanza'?'b-tardanza':v==='Ausente'?'b-ausente':'b-na';return `<span class="badge ${cls}">${esc(v||'N/A')}</span>`}
 
   function parseFirebaseConfig(text){
-    const keys=['apiKey','authDomain','projectId','storageBucket','messagingSenderId','appId'];
+    const keys=['apiKey','authDomain','projectId','storageBucket','messagingSenderId','appId','measurementId'];
     const out={};
     for(const k of keys){const m=text.match(new RegExp(`${k}\\s*:\\s*["']([^"']+)["']`)); if(m) out[k]=m[1];}
     if(!out.apiKey||!out.authDomain||!out.projectId||!out.appId) throw new Error('No pude reconocer apiKey, authDomain, projectId y appId. Pega el objeto firebaseConfig completo.');
@@ -303,6 +364,49 @@ service cloud.firestore {
   const savedConfig=localStorage.getItem('englishFirebaseConfig');
   if(savedConfig){ try{boot(JSON.parse(savedConfig));}catch{ $('setupScreen').classList.remove('hidden'); } }
   else $('setupScreen').classList.remove('hidden');
+
+  async function copyTextToClipboard(text){
+    try{
+      if(navigator.clipboard && window.isSecureContext){
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+    }catch{}
+    try{
+      const ta=document.createElement('textarea');
+      ta.value=text; ta.setAttribute('readonly',''); ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.select();
+      const ok=document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    }catch{return false}
+  }
+
+  function presetConfigText(){
+    return $('firebaseConfigPreset')?.textContent.trim() || '';
+  }
+
+  $('copyConfigBtn').addEventListener('click',async()=>{
+    const btn=$('copyConfigBtn'), original=btn.textContent;
+    const ok=await copyTextToClipboard(presetConfigText());
+    btn.textContent=ok?'✓ Configuración copiada':'No se pudo copiar';
+    if(ok) btn.classList.add('copy-ok');
+    toast(ok?'Configuración copiada al portapapeles.':'No se pudo copiar automáticamente. Puedes seleccionarla manualmente.',!ok);
+    setTimeout(()=>{btn.textContent=original;btn.classList.remove('copy-ok')},2200);
+  });
+
+  $('useConfigBtn').addEventListener('click',async()=>{
+    const text=presetConfigText();
+    $('firebaseConfigText').value=text;
+    $('firebaseConfigText').focus();
+    $('firebaseConfigText').scrollIntoView({behavior:'smooth',block:'center'});
+    const ok=await copyTextToClipboard(text);
+    const btn=$('useConfigBtn'), original=btn.textContent;
+    btn.textContent='✓ Pegada abajo';
+    btn.classList.add('copy-ok');
+    toast(ok?'Configuración copiada y pegada en el campo. Ahora pulsa “Guardar y conectar”.':'Configuración pegada en el campo. Ahora pulsa “Guardar y conectar”.');
+    setTimeout(()=>{btn.textContent=original;btn.classList.remove('copy-ok')},2200);
+  });
 
   $('saveConfigBtn').addEventListener('click',()=>{
     try{const c=parseFirebaseConfig($('firebaseConfigText').value); localStorage.setItem('englishFirebaseConfig',JSON.stringify(c)); location.reload();}
